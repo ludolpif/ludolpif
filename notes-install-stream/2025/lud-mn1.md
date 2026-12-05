@@ -61,12 +61,14 @@ TimeoutStopSec=3s
 Successfully installed edited file '/home/ludolpif/.config/systemd/user/plasma-kwin_x11.service.d/override.conf'.
 ```
 
-## Fix kernel log flooding
+## Fix log flooding
 ```
 root@lud-mn1:~# editor /etc/apparmor.d/Xorg
 # lpo log flooding
 # profile Xorg /usr/lib/xorg/Xorg flags=(complain,attach_disconnected, complain) {
 profile Xorg /usr/lib/xorg/Xorg flags=(unconfined,attach_disconnected, unconfined) {
+root@lud-mn1:~# systemctl --user mask drkonqi-coredump-launcher.socket
+# fllods journald log, drkonqui is unsupported as root
 ```
 
 ## Config Apparence
